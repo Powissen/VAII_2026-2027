@@ -80,3 +80,7 @@ Základné funkcie zahŕňajú všetky funkcionality spomenuté v stručnom opis
 Rozširujúce funkcie, ktoré budú implementované v prípade dostatku času:
 - Plnohodnotný nákupný košík s viacerými platobnými bránami a prepojením na viacerých dopravcov, napr. Packeta
 - Bodový systém: zákazníci by za jednotlivé nákupy a opravy v servise získavali body, ktoré by sa podľa dosiahnutej úrovne pretavovali do zliav v e-shope
+
+##Prihlasovacie údaje
+- Admin: Username: admin | Password: admin
+- Registrovaný používateľ: Username: user | Password: password
