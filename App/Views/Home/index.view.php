@@ -12,7 +12,9 @@
         <p class="lg:hidden self-center text-xl xl:text-3xl text-center text-white font-bold">Rýchly a spoľahlivý servis počítačov <br>a výkup zariadení.</p>
         <p class="hidden lg:block self-center text-lg lg:text-xl xl:text-2xl 2xl:text-3xl text-center text-white font-bold">Rýchly a spoľahlivý servis počítačov a výkup zariadení.</p>
         <div class="flex flex-row justify-center mt-6 space-x-4">
-        <button class="py-2 px-6 bg-vibrantgreen text-sm xl:text-lg text-white font-bold rounded-2xl">Objednať servis <br>zariadenia</button>
+        <a href="<?= $link->url('home.panel') ?>" class="inline-block text-center py-2 px-6 bg-vibrantgreen text-sm xl:text-lg text-white font-bold rounded-2xl">
+            Objednať servis <br>zariadenia
+        </a>
         <button class="py-2 px-6 bg-lightgreen text-sm xl:text-lg text-white font-bold rounded-2xl">Sledovať stav <br>objednávky</button>            
         </div>
     </div>
@@ -44,13 +46,6 @@
                 <p class="text-xl lg:text-2xl font-bold text-center">Repasované produkty a príslušenstvo</p>
                 <p id="products-count" class="text-sm font-bold text-gray-600"></p>
             </div>
-
-            <!-- Dočasný presun na editovaciu stránku-->
-            <a 
-                href="<?= $link->url('category.index') ?>"
-                class="bg-darkpurple text-white font-bold rounded-lg p-2">
-                Editácia sortimentu
-            </a>
         
             <div class="flex flex-row items-center justify-center mt-2 gap-x-4">
                 <p>Filtrovať podľa kategórií</p>

@@ -32,6 +32,10 @@ $view->setLayout('auth');
                             <button class="btn btn-primary" type="submit" name="submit">Log in
                             </button>
                         </div>
+
+                        <div class="text-center mt-3">
+                            <a href="<?= $link->url("auth.register") ?>">Nemáte účet? Zaregistrujte sa</a>
+                        </div>
                     </form>
                 </div>
             </div>

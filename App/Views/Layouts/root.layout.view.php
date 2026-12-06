@@ -42,17 +42,18 @@
         </div>
         <?php if ($user->isLoggedIn()) { ?>
             <div class="flex flex-col text-right">
-                <p class="text-2xl font-bold">Ferdinand Fridrich</p>
+                <p class="text-2xl font-bold"><?= $user->getName() ?></p>
                 <p class="font-bold">Úroveň 2</p>
+                <a href="<?= $link->url("auth.logout") ?>" class="text-sm text-gray-600">Odhlásiť sa</a>
             </div>
             <div class="flex items-center justify-center w-24 h-24 rounded-full bg-gray-300">
                 <i class="fa-regular fa-face-smile text-6xl"></i>
             </div>
         <?php } else { ?>
             <!-- <button class="p-3 bg-lightgreen text-white font-bold rounded-2xl" href="<?= $link->url('home.panel') ?>">Prihlásenie</button> -->
-            <a href="<?= $link->url('home.panel') ?>" class="p-3 bg-lightgreen text-white font-bold rounded-2xl inline-block text-center">Prihlásenie</a>
+            <a href="<?= $link->url('auth.login') ?>" class="p-3 bg-lightgreen text-white font-bold rounded-2xl inline-block text-center">Prihlásenie</a>
             <!-- <button class="p-3 bg-vibrantgreen text-white font-bold rounded-2xl">Registrácia</button> -->
-            <a class="p-3 bg-vibrantgreen text-white font-bold rounded-2xl inline-block text-center">Registrácia</a>
+            <a href="<?= $link->url('auth.register') ?>" class="p-3 bg-vibrantgreen text-white font-bold rounded-2xl inline-block text-center">Registrácia</a>
         <?php } ?>
       </div>
     </header>
@@ -77,6 +78,7 @@
                 <div class="flex flex-col text-right">
                     <p class="font-bold">Ferdinand Fridrich</p>
                     <p class="text-sm font-bold">Úroveň 2</p>
+                    <a href="<?= $link->url("auth.logout") ?>" class="text-sm text-gray-600">Odhlásiť sa</a>
                 </div>
                 <div class="flex items-center justify-center w-10 h-10 rounded-full bg-gray-300">
                     <i class="fa-regular fa-face-smile text-3xl"></i>
@@ -85,9 +87,9 @@
         <?php } else { ?>
             <div class="flex-1 flex flex-col w-1/2 items-end gap-x-6 gap-y-1">
                 <!-- <button class="p-3 bg-lightgreen text-white font-bold rounded-2xl" href="<?= $link->url('home.panel') ?>">Prihlásenie</button> -->
-                <a href="<?= $link->url('home.panel') ?>" class="p-3 bg-lightgreen text-white font-bold rounded-2xl inline-block text-center">Prihlásenie</a>
+                <a href="<?= $link->url('auth.login') ?>" class="p-3 bg-lightgreen text-white font-bold rounded-2xl inline-block text-center">Prihlásenie</a>
                 <!-- <button class="p-3 bg-vibrantgreen text-white font-bold rounded-2xl">Registrácia</button> -->
-                <a class="p-3 bg-vibrantgreen text-white font-bold rounded-2xl inline-block text-center">Registrácia</a>
+                <a href="<?= $link->url('auth.register') ?>"class="p-3 bg-vibrantgreen text-white font-bold rounded-2xl inline-block text-center">Registrácia</a>
             </div>
         <?php } ?>
       </div>

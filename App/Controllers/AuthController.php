@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Configuration;
 use Exception;
+use App\Models\User;
 use Framework\Core\BaseController;
 use Framework\Http\Request;
 use Framework\Http\Responses\Response;
@@ -49,12 +50,41 @@ class AuthController extends BaseController
         if ($request->hasValue('submit')) {
             $logged = $this->app->getAuthenticator()->login($request->value('username'), $request->value('password'));
             if ($logged) {
-                return $this->redirect($this->url("admin.index"));
+                $username = $request->value('username');
+                $user = User::getAll('login = ?', [$username])[0] ?? null;
+                return $this->redirect($this->url($user?->isAdmin() ? "admin.index" : "home.panel"));
             }
         }
 
         $message = $logged === false ? 'Bad username or password' : null;
         return $this->html(compact("message"));
+    }
+
+    public function register(Request $request): Response
+    {
+        $message = null;
+        if ($request->hasValue('submit')) {
+        $login = trim((string)($request->value('login') ?? ''));
+        $email = trim((string)($request->value('email') ?? ''));
+        $password = (string)($request->value('password') ?? '');
+
+            if (empty($login) || empty($password)) {
+                $message = 'Prihlasovacie meno a heslo sú povinné.';
+            } elseif (count(User::getAll('login = ?', [$login])) > 0) {
+                $message = 'Používateľ s týmto menom už existuje.';
+            } else {
+                $user = new User();
+                $user->setLogin($login);
+                $user->setEmail($email ?: null);
+                $user->setPassword(password_hash($password, PASSWORD_DEFAULT));
+                $user->setRole('user');
+                $user->save();
+
+                return $this->redirect($this->url('auth.login'));
+            }
+        }
+
+        return $this->html(compact('message'));
     }
 
     /**
@@ -68,6 +98,6 @@ class AuthController extends BaseController
     public function logout(Request $request): Response
     {
         $this->app->getAuthenticator()->logout();
-        return $this->html();
+        return $this->redirect($this->url("home.index"));
     }
 }

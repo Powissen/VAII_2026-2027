@@ -30,6 +30,10 @@ class HomeController extends BaseController
      */
     public function authorize(Request $request, string $action): bool
     {
+        if ($action === 'panel') {
+            return $this->user->isLoggedIn();
+        }  
+
         return true;
     }
 
@@ -47,19 +51,6 @@ class HomeController extends BaseController
         return $this->html(compact('categories', 'products'));
     }
 
-    /**
-     * Displays the contact page.
-     *
-     * This action serves the HTML view for the contact page, which is accessible to all users without any
-     * authorization.
-     *
-     * @return Response The response object containing the rendered HTML for the contact page.
-     */
-    public function contact(Request $request): Response
-    {
-        return $this->html();
-    }
-
 
 
     //** Ďalšie routing funkcie */
@@ -68,8 +59,8 @@ class HomeController extends BaseController
         return $this->html();
     }
 
-    public function edit(Request $request): Response
-    {
-        return $this->html();
-    }
+    // public function edit(Request $request): Response
+    // {
+    //     return $this->html();
+    // }
 }
