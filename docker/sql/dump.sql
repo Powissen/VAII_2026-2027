@@ -53,8 +53,15 @@ DROP TABLE IF EXISTS `users`;
 CREATE TABLE `users` (
   `id` int(10) NOT NULL AUTO_INCREMENT,
   `login` varchar(25) NOT NULL,
+  `full_name` varchar(100) DEFAULT NULL,
   `email` varchar(254) DEFAULT NULL,
   `password` varchar(255) DEFAULT NULL,
+  `phone` varchar(30) DEFAULT NULL,
+  `street` varchar(150) DEFAULT NULL,
+  `city` varchar(100) DEFAULT NULL,
+  `zip` varchar(20) DEFAULT NULL,
+  `country` varchar(100) DEFAULT 'Slovensko',
+  `company_info` varchar(200) DEFAULT NULL,
   `role` enum('admin','user') NOT NULL DEFAULT 'user',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -63,4 +70,130 @@ INSERT INTO `users` (`id`, `login`, `email`, `password`, `role`) VALUES
 (1,	'admin',	'admin@example.com',	'$2y$10$GRA8D27bvZZw8b85CAwRee9NH5nj4CQA6PDFMc90pN9Wi4VAWq3yq',	'admin'),
 (2,	'user',	'user@example.com',	'$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi',	'user');
 
--- 2026-12-06 15:57:12 UTC
+
+
+
+
+
+DROP TABLE IF EXISTS `order_offers`;
+DROP TABLE IF EXISTS `purchase_order_details`;
+DROP TABLE IF EXISTS `buyback_order_details`;
+DROP TABLE IF EXISTS `service_order_details`;
+DROP TABLE IF EXISTS `orders`;
+
+CREATE TABLE `orders` (
+  `id` int(10) NOT NULL AUTO_INCREMENT,
+  `user_id` int(10) NOT NULL,
+  `order_type` enum('purchase','service','buyback') NOT NULL,
+  `status` enum(
+    'new',
+    'awaiting_technician',
+    'in_diagnostics',
+    'awaiting_customer',
+    'awaiting_payment',
+    'awaiting_delivery',
+    'in_repair',
+    'ready_for_pickup',
+    'processing',
+    'shipped',
+    'completed',
+    'cancellation_pending',
+    'cancelled'
+  ) NOT NULL DEFAULT 'new',
+  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  `updated_at` datetime NOT NULL DEFAULT current_timestamp()
+    ON UPDATE current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `idx_orders_user_created` (`user_id`, `created_at`),
+  KEY `idx_orders_type_status` (`order_type`, `status`),
+  CONSTRAINT `fk_orders_user`
+    FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
+    ON UPDATE CASCADE ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `purchase_order_details` (
+  `order_id` int(10) NOT NULL,
+  `product_id` int(10) DEFAULT NULL,
+  `product_name` varchar(100) NOT NULL,
+  `unit_price` decimal(10,2) NOT NULL,
+  PRIMARY KEY (`order_id`),
+  KEY `idx_purchase_details_product` (`product_id`),
+  CONSTRAINT `fk_purchase_details_order`
+    FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`)
+    ON UPDATE CASCADE ON DELETE CASCADE,
+  CONSTRAINT `fk_purchase_details_product`
+    FOREIGN KEY (`product_id`) REFERENCES `products` (`id`)
+    ON UPDATE CASCADE ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `service_order_details` (
+  `order_id` int(10) NOT NULL,
+  `device_name` varchar(100) NOT NULL,
+  `problem_description` text NOT NULL,
+  `pickup_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`order_id`),
+  CONSTRAINT `fk_service_details_order`
+    FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`)
+    ON UPDATE CASCADE ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `buyback_order_details` (
+  `order_id` int(10) NOT NULL,
+  `device_name` varchar(100) NOT NULL,
+  `device_description` text NOT NULL,
+  `pickup_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`order_id`),
+  CONSTRAINT `fk_buyback_details_order`
+    FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`)
+    ON UPDATE CASCADE ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `order_offers` (
+  `id` int(10) NOT NULL AUTO_INCREMENT,
+  `order_id` int(10) NOT NULL,
+  `amount` decimal(10,2) NOT NULL,
+  `description` text NOT NULL,
+  `status` enum('pending','accepted','rejected','withdrawn')
+    NOT NULL DEFAULT 'pending',
+  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  `responded_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_order_offers_order_created` (`order_id`, `created_at`),
+  CONSTRAINT `fk_order_offers_order`
+    FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`)
+    ON UPDATE CASCADE ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+INSERT INTO `orders`
+  (`id`, `user_id`, `order_type`, `status`, `created_at`, `updated_at`)
+VALUES
+  (1, 2, 'purchase', 'processing', '2026-10-19 09:00:00', '2026-10-19 09:00:00'),
+  (2, 2, 'service', 'awaiting_customer', '2026-10-19 09:00:00', '2026-10-19 09:00:00'),
+  (14, 2, 'buyback', 'awaiting_delivery', '2026-10-19 09:00:00', '2026-10-19 09:00:00'),
+  (15, 2, 'purchase', 'completed', '2026-11-22 14:30:00', '2026-11-25 16:45:00'),
+  (16, 2, 'purchase', 'completed', '2026-12-03 10:15:00', '2026-12-05 13:20:00');
+
+INSERT INTO `purchase_order_details`
+  (`order_id`, `product_id`, `product_name`, `unit_price`)
+VALUES
+  (1, 1, 'Lenovo ThinkPad T480 i5', 349.00),
+  (15, 2, 'Dell Latitude 5420', 429.00),
+  (16, 3, 'HP EliteBook 840 G7', 319.00);
+
+INSERT INTO `service_order_details`
+  (`order_id`, `device_name`, `problem_description`)
+VALUES
+  (2, 'Notebook Lenovo ThinkPad T480',
+   'Počítač sa samovoľne reštartuje pri záťaži a nenabíja batériu.');
+
+INSERT INTO `buyback_order_details`
+  (`order_id`, `device_name`, `device_description`, `pickup_at`)
+VALUES
+  (14, 'Notebook HP ProBook 450 G6',
+   'Kuriér GLS vyzdvihne zariadenie u vás dňa 20.10.2026. Prosíme vás o zabalenie zariadenia do krabice a nalepenie prepravného štítku.',
+   '2026-10-20 00:00:00');
+
+INSERT INTO `order_offers`
+  (`order_id`, `amount`, `description`, `status`)
+VALUES
+  (2, 45.00, 'Výmena napájacieho konektora + vyčistenie chladenia', 'pending');

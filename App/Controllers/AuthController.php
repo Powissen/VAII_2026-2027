@@ -52,7 +52,7 @@ class AuthController extends BaseController
             if ($logged) {
                 $username = $request->value('username');
                 $user = User::getAll('login = ?', [$username])[0] ?? null;
-                return $this->redirect($this->url($user?->isAdmin() ? "admin.index" : "home.panel"));
+                return $this->redirect($this->url($user?->isAdmin() ? "admin.index" : "home.panel_orders"));
             }
         }
 

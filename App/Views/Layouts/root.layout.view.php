@@ -21,11 +21,9 @@
     <header class="hidden lg:flex items-center mx-8 mt-4">
       <!-- Logo -->
       <div class="flex-1 flex flex-row items-center h-24 gap-x-6">
-        <!-- <i class="fa-solid fa-screwdriver-wrench text-4xl lg:text-6xl"></i>
-             <p class="text-xl lg:text-3xl font-bold">Názov projektu</p> -->
         <a href="<?= $link->url('home.index') ?>" class="flex items-center gap-x-2">
-            <i class="fa-solid fa-screwdriver-wrench text-4xl lg:text-6xl"></i>
-            <span class="text-xl lg:text-3xl font-bold">Názov projektu</span>
+            <i class="fa-solid fa-screwdriver-wrench text-4xl lg:text-6xl mr-2"></i>
+            <span class="text-xl lg:text-3xl font-bold">Repas servis</span>
         </a>
       </div>
 
@@ -46,13 +44,15 @@
                 <p class="font-bold">Úroveň 2</p>
                 <a href="<?= $link->url("auth.logout") ?>" class="text-sm text-gray-600">Odhlásiť sa</a>
             </div>
-            <div class="flex items-center justify-center w-24 h-24 rounded-full bg-gray-300">
+            <?php if ($user->getRole() === 'admin') { ?>
+              <a href="<?= e($link->url('admin.index')) ?>" class="p-3 bg-[#58546C] text-white font-bold rounded-2xl inline-block text-center">Administrátorska zóna</a>
+            <?php } else { ?>
+              <div class="flex items-center justify-center w-24 h-24 rounded-full bg-gray-300">
                 <i class="fa-regular fa-face-smile text-6xl"></i>
-            </div>
+              </div>
+            <?php } ?>
         <?php } else { ?>
-            <!-- <button class="p-3 bg-lightgreen text-white font-bold rounded-2xl" href="<?= $link->url('home.panel') ?>">Prihlásenie</button> -->
             <a href="<?= $link->url('auth.login') ?>" class="p-3 bg-lightgreen text-white font-bold rounded-2xl inline-block text-center">Prihlásenie</a>
-            <!-- <button class="p-3 bg-vibrantgreen text-white font-bold rounded-2xl">Registrácia</button> -->
             <a href="<?= $link->url('auth.register') ?>" class="p-3 bg-vibrantgreen text-white font-bold rounded-2xl inline-block text-center">Registrácia</a>
         <?php } ?>
       </div>
@@ -64,11 +64,9 @@
       <div class="flex flex-row w-full items-center my-2">
         <!-- Logo -->
         <div class="flex-1 flex flex-row items-center gap-x-2">
-            <!-- <i class="fa-solid fa-screwdriver-wrench text-4xl lg:text-6xl"></i>
-             <p class="text-xl lg:text-3xl font-bold">Názov projektu</p> -->
             <a href="<?= $link->url('home.index') ?>" class="flex items-center gap-x-2">
                 <i class="fa-solid fa-screwdriver-wrench text-4xl lg:text-6xl"></i>
-                <span class="text-xl lg:text-3xl font-bold">Názov projektu</span>
+                <span class="text-xl lg:text-3xl font-bold">Repas servis</span>
             </a>
         </div>
 
@@ -86,9 +84,7 @@
             </div>
         <?php } else { ?>
             <div class="flex-1 flex flex-col w-1/2 items-end gap-x-6 gap-y-1">
-                <!-- <button class="p-3 bg-lightgreen text-white font-bold rounded-2xl" href="<?= $link->url('home.panel') ?>">Prihlásenie</button> -->
                 <a href="<?= $link->url('auth.login') ?>" class="p-3 bg-lightgreen text-white font-bold rounded-2xl inline-block text-center">Prihlásenie</a>
-                <!-- <button class="p-3 bg-vibrantgreen text-white font-bold rounded-2xl">Registrácia</button> -->
                 <a href="<?= $link->url('auth.register') ?>"class="p-3 bg-vibrantgreen text-white font-bold rounded-2xl inline-block text-center">Registrácia</a>
             </div>
         <?php } ?>
